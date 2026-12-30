@@ -20,7 +20,7 @@ function showSession() {
   $('auth-title').textContent = session.configured ? 'Welcome back.' : 'Make it yours.';
   $('auth-description').textContent = session.configured ? 'Sign in to manage your access keys.' : 'Use your private setup code and choose your owner login.';
   $('sign-in').textContent = session.configured ? 'Sign in' : 'Create administrator';
-  $('login-password').minLength = session.configured ? 1 : 12;
+  $('login-password').minLength = session.configured ? 1 : (apiBase ? 9 : 12);
   $('login-password').autocomplete = session.configured ? 'current-password' : 'new-password';
 }
 async function refreshSession() { session = await request('/api/session'); showSession(); }
